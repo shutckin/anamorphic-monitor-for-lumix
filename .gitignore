@@ -1,0 +1,13 @@
+# Сборка и личные файлы Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Личная подпись (Team ID и адрес приложения)
+Config/Signing.local.xcconfig
+
+# Рабочие заметки автора
+HANDOFF.md
+ТЕСТ.md

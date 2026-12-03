@@ -1,0 +1,7 @@
+// Подпись приложения. Чтобы собрать на своём iPhone, создайте рядом файл Signing.local.xcconfig:
+//   DEVELOPMENT_TEAM = <ваш Team ID из Xcode → Settings → Accounts>
+//   APP_BUNDLE_ID = com.<ваше-имя>.anamorphicmonitor
+// Этот файл в git не попадает (.gitignore).
+DEVELOPMENT_TEAM =
+APP_BUNDLE_ID = com.example.anamorphicmonitor
+#include? "Signing.local.xcconfig"
