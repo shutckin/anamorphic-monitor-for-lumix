@@ -225,6 +225,54 @@
         }
       }
     },
+    "Bluetooth на телефоне выключен": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth is off on this phone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth на телефоне выключен"
+          }
+        }
+      }
+    },
+    "Bluetooth недоступен на этом устройстве": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth is not available on this device"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth недоступен на этом устройстве"
+          }
+        }
+      }
+    },
+    "Bluetooth отключился во время включения сети. Проверьте сеть камеры в настройках Wi-Fi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth disconnected while the network was turning on. Check for the camera network in Wi-Fi settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth отключился во время включения сети. Проверьте сеть камеры в настройках Wi-Fi."
+          }
+        }
+      }
+    },
     "Desqueeze в камере": {
       "localizations": {
         "en": {
@@ -383,6 +431,38 @@
         }
       }
     },
+    "LUT «%@» не загрузился, картинка идёт без него. Загрузите файл заново.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LUT “%@” failed to load, the picture is shown without it. Load the file again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LUT «%@» не загрузился, картинка идёт без него. Загрузите файл заново."
+          }
+        }
+      }
+    },
+    "LUT в приложении": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LUT in the app"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LUT в приложении"
+          }
+        }
+      }
+    },
     "Metal недоступен": {
       "localizations": {
         "en": {
@@ -395,6 +475,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metal недоступен"
+          }
+        }
+      }
+    },
+    "Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi"
           }
         }
       }
@@ -569,6 +665,70 @@
         }
       }
     },
+    "Без провода": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wireless"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без провода"
+          }
+        }
+      }
+    },
+    "Без провода. Шаг 1: Bluetooth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wireless. Step 1: Bluetooth"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без провода. Шаг 1: Bluetooth"
+          }
+        }
+      }
+    },
+    "Без провода. Шаг 2: Wi-Fi и вход": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wireless. Step 2: Wi-Fi and sign-in"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без провода. Шаг 2: Wi-Fi и вход"
+          }
+        }
+      }
+    },
+    "Без провода. Шаг 3: картинка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wireless. Step 3: picture"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без провода. Шаг 3: картинка"
+          }
+        }
+      }
+    },
     "Без рамок": {
       "localizations": {
         "en": {
@@ -667,6 +827,22 @@
         }
       }
     },
+    "В файле нет размера 3D LUT (строки LUT_3D_SIZE). Нужен файл .cube с 3D LUT.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file has no 3D LUT size (LUT_3D_SIZE line). A .cube file with a 3D LUT is needed."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В файле нет размера 3D LUT (строки LUT_3D_SIZE). Нужен файл .cube с 3D LUT."
+          }
+        }
+      }
+    },
     "В%@": {
       "localizations": {
         "en": {
@@ -679,6 +855,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "В%@"
+          }
+        }
+      }
+    },
+    "Вариант %lld из %lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option %1$lld of %2$lld: %3$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вариант %lld из %lld: %@"
+          }
+        }
+      }
+    },
+    "Вернитесь сюда и нажмите «Войти в камеру». Если iOS спросит про локальную сеть, разрешите.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come back here and tap “Sign in to camera”. If iOS asks about the local network, allow it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернитесь сюда и нажмите «Войти в камеру». Если iOS спросит про локальную сеть, разрешите."
+          }
+        }
+      }
+    },
+    "Вернитесь сюда: вход и картинка запустятся сами.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come back here: sign-in and the picture start on their own."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернитесь сюда: вход и картинка запустятся сами."
           }
         }
       }
@@ -731,6 +955,70 @@
         }
       }
     },
+    "Включаю сеть Wi-Fi камеры…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning on the camera's Wi-Fi…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включаю сеть Wi-Fi камеры…"
+          }
+        }
+      }
+    },
+    "Включаю сеть камеры…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning on the camera network…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включаю сеть камеры…"
+          }
+        }
+      }
+    },
+    "Включите камеру. Bluetooth на телефоне должен быть включён.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the camera. Bluetooth on the phone must be on."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите камеру. Bluetooth на телефоне должен быть включён."
+          }
+        }
+      }
+    },
+    "Включить Wi-Fi камеры": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on camera Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить Wi-Fi камеры"
+          }
+        }
+      }
+    },
     "Внешних камер не найдено": {
       "localizations": {
         "en": {
@@ -759,6 +1047,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Возможно, это значение задано режимом съёмки"
+          }
+        }
+      }
+    },
+    "Войти в камеру": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to camera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти в камеру"
           }
         }
       }
@@ -859,6 +1163,54 @@
         }
       }
     },
+    "Вход выполнен, камера выдала токен": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in, the camera issued a token"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход выполнен, камера выдала токен"
+          }
+        }
+      }
+    },
+    "Вхожу в камеру…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in to the camera…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вхожу в камеру…"
+          }
+        }
+      }
+    },
+    "Вхожу…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вхожу…"
+          }
+        }
+      }
+    },
     "Выберите на камере баланс белого K1–K4": {
       "localizations": {
         "en": {
@@ -871,6 +1223,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите на камере баланс белого K1–K4"
+          }
+        }
+      }
+    },
+    "Выбираю размер картинки…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choosing the picture size…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбираю размер картинки…"
+          }
+        }
+      }
+    },
+    "Выбор качества картинки по кабелю": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the cable picture quality"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбор качества картинки по кабелю"
           }
         }
       }
@@ -907,6 +1291,22 @@
         }
       }
     },
+    "Выключите в камере вывод LUT на монитор (помощь просмотра LUT), иначе LUT наложится дважды: камера должна отдавать чистый V-Log.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off LUT output to the monitor in the camera (LUT View Assist), otherwise the LUT is applied twice: the camera should send clean V-Log."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выключите в камере вывод LUT на монитор (помощь просмотра LUT), иначе LUT наложится дважды: камера должна отдавать чистый V-Log."
+          }
+        }
+      }
+    },
     "Выключить поправку": {
       "localizations": {
         "en": {
@@ -919,6 +1319,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выключить поправку"
+          }
+        }
+      }
+    },
+    "Высокое": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое"
           }
         }
       }
@@ -983,6 +1399,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готово"
+          }
+        }
+      }
+    },
+    "Готово, обычный размер возвращён": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done, usual size restored"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово, обычный размер возвращён"
           }
         }
       }
@@ -1099,6 +1531,38 @@
         }
       }
     },
+    "Если iOS спросит про доступ к локальной сети, разрешите.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If iOS asks about local network access, allow it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если iOS спросит про доступ к локальной сети, разрешите."
+          }
+        }
+      }
+    },
+    "Если iOS спросит про пару с камерой, нажмите «Создать пару».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If iOS asks to pair with the camera, tap “Pair”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если iOS спросит про пару с камерой, нажмите «Создать пару»."
+          }
+        }
+      }
+    },
     "Если в камере включён desqueeze, кадр уже приходит сжатым. Укажите здесь тот же коэффициент, монитор его учтёт.": {
       "localizations": {
         "en": {
@@ -1111,6 +1575,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если в камере включён desqueeze, кадр уже приходит сжатым. Укажите здесь тот же коэффициент, монитор его учтёт."
+          }
+        }
+      }
+    },
+    "Если телефон уже входил в эту сеть, подождите несколько секунд: он может подключиться сам.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the phone has joined this network before, wait a few seconds: it may connect on its own."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если телефон уже входил в эту сеть, подождите несколько секунд: он может подключиться сам."
           }
         }
       }
@@ -1143,6 +1623,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ещё %lld строк в скопированном результате"
+          }
+        }
+      }
+    },
+    "Жду картинку по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the picture over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жду картинку по Wi-Fi"
           }
         }
       }
@@ -1211,6 +1707,54 @@
         }
       }
     },
+    "Загруженные LUT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loaded LUTs"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загруженные LUT"
+          }
+        }
+      }
+    },
+    "Загрузите файл .cube, например тот же LUT, что стоит в камере. Его можно передать на телефон через AirDrop или «Файлы».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load a .cube file, for example the same LUT you use in the camera. You can send it to the phone with AirDrop or Files."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите файл .cube, например тот же LUT, что стоит в камере. Его можно передать на телефон через AirDrop или «Файлы»."
+          }
+        }
+      }
+    },
+    "Загрузить LUT (.cube)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load LUT (.cube)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузить LUT (.cube)"
+          }
+        }
+      }
+    },
     "Закрывает панель инструментов": {
       "localizations": {
         "en": {
@@ -1275,6 +1819,22 @@
         }
       }
     },
+    "Запас яркости сейчас: ×%@ к обычному максимуму.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness headroom now: ×%@ over the normal maximum."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запас яркости сейчас: ×%@ к обычному максимуму."
+          }
+        }
+      }
+    },
     "Записано шагов: %lld": {
       "localizations": {
         "en": {
@@ -1323,6 +1883,22 @@
         }
       }
     },
+    "Запрашиваю доступ к Bluetooth…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking for Bluetooth access…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрашиваю доступ к Bluetooth…"
+          }
+        }
+      }
+    },
     "Запрашиваю доступ к камере…": {
       "localizations": {
         "en": {
@@ -1355,6 +1931,38 @@
         }
       }
     },
+    "Запускаю картинку…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting the picture…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускаю картинку…"
+          }
+        }
+      }
+    },
+    "Запускаю поток картинки…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting the picture stream…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускаю поток картинки…"
+          }
+        }
+      }
+    },
     "Запустить живое изображение": {
       "localizations": {
         "en": {
@@ -1367,6 +1975,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запустить живое изображение"
+          }
+        }
+      }
+    },
+    "Запустить картинку": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start picture"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запустить картинку"
           }
         }
       }
@@ -1515,6 +2139,54 @@
         }
       }
     },
+    "Ищу камеру по Bluetooth…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for the camera over Bluetooth…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищу камеру по Bluetooth…"
+          }
+        }
+      }
+    },
+    "Ищу камеры рядом…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for cameras nearby…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищу камеры рядом…"
+          }
+        }
+      }
+    },
+    "Ищу…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищу…"
+          }
+        }
+      }
+    },
     "Кадр": {
       "localizations": {
         "en": {
@@ -1611,6 +2283,22 @@
         }
       }
     },
+    "Кадры перестали приходить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames stopped arriving"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кадры перестали приходить"
+          }
+        }
+      }
+    },
     "Кадры пустые 3 с, перезапускаю живое изображение…": {
       "localizations": {
         "en": {
@@ -1639,6 +2327,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Камера"
+          }
+        }
+      }
+    },
+    "Камера должна быть включена и рядом с телефоном.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera must be on and near the phone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера должна быть включена и рядом с телефоном."
           }
         }
       }
@@ -1723,6 +2427,38 @@
         }
       }
     },
+    "Камера не запустила поток, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera did not start the stream, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не запустила поток, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Камера не найдена. Включите Bluetooth в меню камеры.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No camera found. Turn on Bluetooth in the camera menu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не найдена. Включите Bluetooth в меню камеры."
+          }
+        }
+      }
+    },
     "Камера не найдена: проверьте режим USB и кабель": {
       "localizations": {
         "en": {
@@ -1783,6 +2519,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Камера не ответила"
+          }
+        }
+      }
+    },
+    "Камера не отвечает. Телефон в сети камеры? Разрешён ли доступ к локальной сети?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera does not answer. Is the phone on the camera network? Is local network access allowed?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не отвечает. Телефон в сети камеры? Разрешён ли доступ к локальной сети?"
           }
         }
       }
@@ -1915,6 +2667,118 @@
         }
       }
     },
+    "Камера не приняла, идёт обычное": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera refused, using normal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не приняла, идёт обычное"
+          }
+        }
+      }
+    },
+    "Камера не пустила, ответ в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera refused the sign-in, the reply is in the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не пустила, ответ в журнале"
+          }
+        }
+      }
+    },
+    "Камера не сообщила данные сети, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera did not send its network details, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не сообщила данные сети, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Камера не сообщила порт картинки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera did not report the picture port"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не сообщила порт картинки"
+          }
+        }
+      }
+    },
+    "Камера не сообщила, что включила сеть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera did not report that its network is on"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера не сообщила, что включила сеть"
+          }
+        }
+      }
+    },
+    "Камера ответила не JSON, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera did not reply with JSON, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера ответила не JSON, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Камера ответила ошибкой, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera replied with an error, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера ответила ошибкой, подробности в журнале"
+          }
+        }
+      }
+    },
     "Камера ответила, но описание не удалось разобрать": {
       "localizations": {
         "en": {
@@ -1947,6 +2811,22 @@
         }
       }
     },
+    "Камера отвечает, вход действует": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera answers, the sign-in works"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера отвечает, вход действует"
+          }
+        }
+      }
+    },
     "Камера отдаёт только пустые кадры (%lld подряд)": {
       "localizations": {
         "en": {
@@ -1963,6 +2843,22 @@
         }
       }
     },
+    "Камера отказалась включать сеть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera refused to turn on its network"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера отказалась включать сеть"
+          }
+        }
+      }
+    },
     "Камера отключена": {
       "localizations": {
         "en": {
@@ -1975,6 +2871,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Камера отключена"
+          }
+        }
+      }
+    },
+    "Камера подключена кабелем": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera is connected by cable"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера подключена кабелем"
+          }
+        }
+      }
+    },
+    "Камера подключена кабелем, картинка идёт по нему": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera is connected by cable, the picture comes over it"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера подключена кабелем, картинка идёт по нему"
           }
         }
       }
@@ -2075,6 +3003,86 @@
         }
       }
     },
+    "Камера: меню Bluetooth, режим привязки (Pairing)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera: Bluetooth menu, Pairing mode"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера: меню Bluetooth, режим привязки (Pairing)"
+          }
+        }
+      }
+    },
+    "Канал картинки не открылся, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture channel did not open, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канал картинки не открылся, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Канал картинки оборвался, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture channel dropped, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канал картинки оборвался, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Канал открыт, жду кадры…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel open, waiting for frames…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канал открыт, жду кадры…"
+          }
+        }
+      }
+    },
+    "Канал открыт, но кадров нет. Подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel open but no frames. See the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Канал открыт, но кадров нет. Подробности в журнале"
+          }
+        }
+      }
+    },
     "Картинка идёт": {
       "localizations": {
         "en": {
@@ -2087,6 +3095,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Картинка идёт"
+          }
+        }
+      }
+    },
+    "Картинка идёт по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture is coming over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Картинка идёт по Wi-Fi"
           }
         }
       }
@@ -2123,6 +3147,38 @@
         }
       }
     },
+    "Картинка по Wi-Fi прервалась": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi picture stopped"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Картинка по Wi-Fi прервалась"
+          }
+        }
+      }
+    },
+    "Картинка с камеры по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera picture over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Картинка с камеры по Wi-Fi"
+          }
+        }
+      }
+    },
     "Касание или смахивание прячет и возвращает значения по краям кадра. Двойное касание включает лупу": {
       "localizations": {
         "en": {
@@ -2135,6 +3191,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Касание или смахивание прячет и возвращает значения по краям кадра. Двойное касание включает лупу"
+          }
+        }
+      }
+    },
+    "Качество картинки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture quality"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Качество картинки"
           }
         }
       }
@@ -2235,6 +3307,22 @@
         }
       }
     },
+    "Максимальное": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Максимальное"
+          }
+        }
+      }
+    },
     "Меню": {
       "localizations": {
         "en": {
@@ -2263,6 +3351,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Меняйте в меню камеры по одному пункту из списка ниже, строго по порядку."
+          }
+        }
+      }
+    },
+    "Модель": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель"
           }
         }
       }
@@ -2311,6 +3415,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мой пресет"
+          }
+        }
+      }
+    },
+    "Монитор показывает картинку с камеры по Wi-Fi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The monitor shows the camera picture over Wi-Fi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Монитор показывает картинку с камеры по Wi-Fi."
+          }
+        }
+      }
+    },
+    "На улице держите включённой автояркость в настройках iPhone (Универсальный доступ → Дисплей и размер текста): только с ней экран разгоняется на солнце. Горячий iPhone сам приглушает экран.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoors, keep Auto-Brightness on in iPhone settings (Accessibility → Display & Text Size): only then does the screen go brighter in sunlight. A hot iPhone dims its screen on its own."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На улице держите включённой автояркость в настройках iPhone (Универсальный доступ → Дисплей и размер текста): только с ней экран разгоняется на солнце. Горячий iPhone сам приглушает экран."
           }
         }
       }
@@ -2379,6 +3515,22 @@
         }
       }
     },
+    "Нажмите «Скопировать пароль».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Copy password”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Скопировать пароль»."
+          }
+        }
+      }
+    },
     "Нажмите «Снять настройки» и дождитесь надписи «Готово».": {
       "localizations": {
         "en": {
@@ -2423,6 +3575,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Название"
+          }
+        }
+      }
+    },
+    "Найти камеру": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find camera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найти камеру"
           }
         }
       }
@@ -2523,6 +3691,22 @@
         }
       }
     },
+    "Не запускалась": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not run yet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не запускалась"
+          }
+        }
+      }
+    },
     "Не запущено": {
       "localizations": {
         "en": {
@@ -2539,6 +3723,86 @@
         }
       }
     },
+    "Не получилось открыть файл.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open the file."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не получилось открыть файл."
+          }
+        }
+      }
+    },
+    "Не получилось подключиться": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not connect"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не получилось подключиться"
+          }
+        }
+      }
+    },
+    "Не получилось прочитать строку %lld файла.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read line %lld of the file."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не получилось прочитать строку %lld файла."
+          }
+        }
+      }
+    },
+    "Не получилось прочитать файл.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the file."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не получилось прочитать файл."
+          }
+        }
+      }
+    },
+    "Не удалось открыть папку для LUT на телефоне.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open the LUT folder on the phone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть папку для LUT на телефоне."
+          }
+        }
+      }
+    },
     "Не удалось прочитать значения камеры": {
       "localizations": {
         "en": {
@@ -2551,6 +3815,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось прочитать значения камеры"
+          }
+        }
+      }
+    },
+    "Не удалось сохранить LUT на телефоне.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the LUT on the phone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить LUT на телефоне."
+          }
+        }
+      }
+    },
+    "Неверный диапазон входа (DOMAIN_MIN и DOMAIN_MAX).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid input range (DOMAIN_MIN and DOMAIN_MAX)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неверный диапазон входа (DOMAIN_MIN и DOMAIN_MAX)."
           }
         }
       }
@@ -2603,6 +3899,22 @@
         }
       }
     },
+    "Нет доступа к Bluetooth. Разрешите его в Настройках.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Bluetooth access. Allow it in Settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступа к Bluetooth. Разрешите его в Настройках."
+          }
+        }
+      }
+    },
     "Нет доступа к камере. Разрешите в Настройках.": {
       "localizations": {
         "en": {
@@ -2631,6 +3943,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нет камеры"
+          }
+        }
+      }
+    },
+    "Нет отпечатка сертификата, сначала пройдите шаг 1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No certificate fingerprint yet, do step 1 first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет отпечатка сертификата, сначала пройдите шаг 1"
           }
         }
       }
@@ -2771,6 +4099,38 @@
         }
       }
     },
+    "Обычно это занимает пару секунд.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This usually takes a couple of seconds."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычно это занимает пару секунд."
+          }
+        }
+      }
+    },
+    "Обычное": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычное"
+          }
+        }
+      }
+    },
     "Опросить камеру ещё раз": {
       "localizations": {
         "en": {
@@ -2819,6 +4179,38 @@
         }
       }
     },
+    "Остановить картинку": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop picture"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановить картинку"
+          }
+        }
+      }
+    },
+    "Остановить пробу": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop probe"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановить пробу"
+          }
+        }
+      }
+    },
     "Остановлено": {
       "localizations": {
         "en": {
@@ -2851,6 +4243,22 @@
         }
       }
     },
+    "Остановлено, обычный размер возвращён": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped, usual size restored"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановлено, обычный размер возвращён"
+          }
+        }
+      }
+    },
     "Остановлено, снимок не сохранён": {
       "localizations": {
         "en": {
@@ -2867,6 +4275,22 @@
         }
       }
     },
+    "Ответ камеры": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera reply"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответ камеры"
+          }
+        }
+      }
+    },
     "Отключите кабель от телефона.": {
       "localizations": {
         "en": {
@@ -2879,6 +4303,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отключите кабель от телефона."
+          }
+        }
+      }
+    },
+    "Отключить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отключить"
+          }
+        }
+      }
+    },
+    "Отключить Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отключить Wi-Fi"
+          }
+        }
+      }
+    },
+    "Откройте Настройки → Wi-Fi и выберите сеть «%@». Вставьте пароль.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings → Wi-Fi and choose the “%@” network. Paste the password."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте Настройки → Wi-Fi и выберите сеть «%@». Вставьте пароль."
+          }
+        }
+      }
+    },
+    "Откройте Настройки → Wi-Fi, выберите сеть камеры и вставьте пароль.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings → Wi-Fi, pick the camera network and paste the password."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте Настройки → Wi-Fi, выберите сеть камеры и вставьте пароль."
           }
         }
       }
@@ -2931,6 +4419,22 @@
         }
       }
     },
+    "Открывает подключение по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the Wi-Fi connection"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывает подключение по Wi-Fi"
+          }
+        }
+      }
+    },
     "Открывает пресеты и настройки desqueeze": {
       "localizations": {
         "en": {
@@ -2943,6 +4447,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открывает пресеты и настройки desqueeze"
+          }
+        }
+      }
+    },
+    "Открываю защищённый канал картинки…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening the secure picture channel…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открываю защищённый канал картинки…"
           }
         }
       }
@@ -2995,6 +4515,22 @@
         }
       }
     },
+    "Отменить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        }
+      }
+    },
     "Отметьте, что сейчас стоит на камере, и нажмите кнопку. Текст скопируется, пришлите его в чат.": {
       "localizations": {
         "en": {
@@ -3007,6 +4543,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отметьте, что сейчас стоит на камере, и нажмите кнопку. Текст скопируется, пришлите его в чат."
+          }
+        }
+      }
+    },
+    "Отпечаток сертификата": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificate fingerprint"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отпечаток сертификата"
           }
         }
       }
@@ -3123,6 +4675,38 @@
         }
       }
     },
+    "Ошибка связи, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection error, see the log"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка связи, подробности в журнале"
+          }
+        }
+      }
+    },
+    "Ошибка, подробности в журнале": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error, see the log for details"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка, подробности в журнале"
+          }
+        }
+      }
+    },
     "Ошибка: %@": {
       "localizations": {
         "en": {
@@ -3135,6 +4719,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ошибка: %@"
+          }
+        }
+      }
+    },
+    "Пакетов / кадров / битых": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packets / frames / broken"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакетов / кадров / битых"
+          }
+        }
+      }
+    },
+    "Пароль Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi password"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пароль Wi-Fi"
+          }
+        }
+      }
+    },
+    "Пароль скопирован на 2 минуты": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password copied for 2 minutes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пароль скопирован на 2 минуты"
+          }
+        }
+      }
+    },
+    "Перевожу камеру в режим съёмки…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switching the camera to shooting mode…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевожу камеру в режим съёмки…"
           }
         }
       }
@@ -3171,6 +4819,22 @@
         }
       }
     },
+    "По Wi-Fi пока идёт только картинка. ISO, выдержка, баланс белого и запись работают по кабелю.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over Wi-Fi only the picture works for now. ISO, shutter, white balance and recording need the cable."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По Wi-Fi пока идёт только картинка. ISO, выдержка, баланс белого и запись работают по кабелю."
+          }
+        }
+      }
+    },
     "Поворот": {
       "localizations": {
         "en": {
@@ -3199,6 +4863,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторите для каждой настройки по отдельности."
+          }
+        }
+      }
+    },
+    "Подключаюсь к «%@»…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to “%@”…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключаюсь к «%@»…"
+          }
+        }
+      }
+    },
+    "Подключаюсь к камере…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the camera…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключаюсь к камере…"
           }
         }
       }
@@ -3235,6 +4931,102 @@
         }
       }
     },
+    "Подключите камеру кабелем, дождитесь картинки и нажмите кнопку. Проба идёт около 35 секунд, картинка будет перезапускаться. Не закрывайте это окно до надписи «Готово», потом скопируйте отчёт кнопкой вверху.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the camera by cable, wait for the picture and tap the button. The probe takes about 35 seconds and the picture will restart. Keep this screen open until it says Done, then copy the report with the button at the top."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключите камеру кабелем, дождитесь картинки и нажмите кнопку. Проба идёт около 35 секунд, картинка будет перезапускаться. Не закрывайте это окно до надписи «Готово», потом скопируйте отчёт кнопкой вверху."
+          }
+        }
+      }
+    },
+    "Подключите телефон к сети камеры": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the phone to the camera's network"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключите телефон к сети камеры"
+          }
+        }
+      }
+    },
+    "Подключить по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключить по Wi-Fi"
+          }
+        }
+      }
+    },
+    "Подъём HDR показывает картинку ярче обычного максимума экрана, белое в кадре идёт на пиковую яркость. Зебра и ложный цвет считаются до подъёма и не меняются.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The HDR boost shows the picture brighter than the screen's normal maximum, with white in the frame at peak brightness. Zebra and false colour are measured before the boost and do not change."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подъём HDR показывает картинку ярче обычного максимума экрана, белое в кадре идёт на пиковую яркость. Зебра и ложный цвет считаются до подъёма и не меняются."
+          }
+        }
+      }
+    },
+    "Подъём как у HDR-видео": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HDR-style boost"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подъём как у HDR-видео"
+          }
+        }
+      }
+    },
+    "Поиск закончен, выберите камеру": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search finished, pick a camera"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск закончен, выберите камеру"
+          }
+        }
+      }
+    },
     "Поиск настроек камеры": {
       "localizations": {
         "en": {
@@ -3247,6 +5039,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поиск настроек камеры"
+          }
+        }
+      }
+    },
+    "Пока камера подключена кабелем, картинка идёт по нему. Отключите кабель, чтобы работать по Wi-Fi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the camera is connected by cable, the picture comes over the cable. Unplug it to work over Wi-Fi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока камера подключена кабелем, картинка идёт по нему. Отключите кабель, чтобы работать по Wi-Fi."
+          }
+        }
+      }
+    },
+    "Показать пароль": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show password"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать пароль"
           }
         }
       }
@@ -3429,6 +5253,22 @@
         }
       }
     },
+    "После входа нажмите «Проверить вход», потом «Скопировать отчёт» вверху.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After signing in, tap “Check sign-in”, then “Copy report” at the top."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После входа нажмите «Проверить вход», потом «Скопировать отчёт» вверху."
+          }
+        }
+      }
+    },
     "После каждого пункта подождите, пока число шагов вырастет на один, и только потом переходите к следующему.": {
       "localizations": {
         "en": {
@@ -3493,6 +5333,22 @@
         }
       }
     },
+    "Проба размеров по кабелю": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable size probe"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проба размеров по кабелю"
+          }
+        }
+      }
+    },
     "Проверено %lld из %lld": {
       "localizations": {
         "en": {
@@ -3505,6 +5361,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверено %lld из %lld"
+          }
+        }
+      }
+    },
+    "Проверить вход": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check sign-in"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить вход"
+          }
+        }
+      }
+    },
+    "Проверить размеры крупнее": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try larger sizes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить размеры крупнее"
           }
         }
       }
@@ -3537,6 +5425,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверяю исходные значения…"
+          }
+        }
+      }
+    },
+    "Просит у камеры картинку крупнее и чётче. Отказ камеры безвреден, в конце обычный размер возвращается": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks the camera for a larger, sharper picture. A refusal is harmless; the usual size is restored at the end"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просит у камеры картинку крупнее и чётче. Отказ камеры безвреден, в конце обычный размер возвращается"
           }
         }
       }
@@ -3605,6 +5509,22 @@
         }
       }
     },
+    "Прошивка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firmware"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прошивка"
+          }
+        }
+      }
+    },
     "Путь 1. Веб-камера (UVC)": {
       "localizations": {
         "en": {
@@ -3649,6 +5569,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Путь 2б. Живое изображение по PTP"
+          }
+        }
+      }
+    },
+    "Размер LUT %lld не поддерживается: подходит от 2 до 65.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LUT size %lld is not supported: 2 to 65 works."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер LUT %lld не поддерживается: подходит от 2 до 65."
+          }
+        }
+      }
+    },
+    "Размер картинки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture size"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер картинки"
+          }
+        }
+      }
+    },
+    "Размеры камеры": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera sizes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размеры камеры"
           }
         }
       }
@@ -3797,6 +5765,38 @@
         }
       }
     },
+    "Регион": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Регион"
+          }
+        }
+      }
+    },
+    "Регистрирую телефон в камере…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registering this phone with the camera…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Регистрирую телефон в камере…"
+          }
+        }
+      }
+    },
     "Режим": {
       "localizations": {
         "en": {
@@ -3845,6 +5845,22 @@
         }
       }
     },
+    "Связь по Bluetooth разорвана": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth connection lost"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Связь по Bluetooth разорвана"
+          }
+        }
+      }
+    },
     "Связь с камерой пропала, наблюдение остановлено. Записанные шаги сохранены": {
       "localizations": {
         "en": {
@@ -3873,6 +5889,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Связь с камерой пропала, снимок не сохранён"
+          }
+        }
+      }
+    },
+    "Сейчас кадр %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current frame %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас кадр %@"
+          }
+        }
+      }
+    },
+    "Сейчас экран не даёт запаса сверх обычной яркости: так бывает на ярком солнце, когда экран уже на пике, и при нагреве.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right now the screen has no headroom above normal brightness: this happens in bright sun, when the screen is already at peak, and when the phone is hot."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас экран не даёт запаса сверх обычной яркости: так бывает на ярком солнце, когда экран уже на пике, и при нагреве."
+          }
+        }
+      }
+    },
+    "Серийный номер": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serial number"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Серийный номер"
+          }
+        }
+      }
+    },
+    "Сертификат камеры не совпал с отпечатком из Bluetooth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera certificate does not match the fingerprint from Bluetooth"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сертификат камеры не совпал с отпечатком из Bluetooth"
           }
         }
       }
@@ -3937,6 +6017,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сетка третей"
+          }
+        }
+      }
+    },
+    "Сеть Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi network"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть Wi-Fi"
+          }
+        }
+      }
+    },
+    "Сеть камеры": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera network"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть камеры"
+          }
+        }
+      }
+    },
+    "Сеть камеры включена, можно подключаться по Wi-Fi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera network is on, ready to connect over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть камеры включена, можно подключаться по Wi-Fi"
           }
         }
       }
@@ -4021,6 +6149,22 @@
         }
       }
     },
+    "Скопировать пароль": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy password"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать пароль"
+          }
+        }
+      }
+    },
     "Скопировать результат": {
       "localizations": {
         "en": {
@@ -4069,6 +6213,22 @@
         }
       }
     },
+    "Скрыть пароль": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide password"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть пароль"
+          }
+        }
+      }
+    },
     "Следующее значение": {
       "localizations": {
         "en": {
@@ -4101,6 +6261,22 @@
         }
       }
     },
+    "Сначала войдите в камеру (шаг 2)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to the camera first (step 2)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала войдите в камеру (шаг 2)"
+          }
+        }
+      }
+    },
     "Сначала дождитесь «Камера отвечает на команды» в блоке выше": {
       "localizations": {
         "en": {
@@ -4117,6 +6293,22 @@
         }
       }
     },
+    "Сначала дождитесь картинки по кабелю": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the cable picture first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала дождитесь картинки по кабелю"
+          }
+        }
+      }
+    },
     "Сначала дождитесь конца поиска настроек ниже": {
       "localizations": {
         "en": {
@@ -4129,6 +6321,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сначала дождитесь конца поиска настроек ниже"
+          }
+        }
+      }
+    },
+    "Сначала шаг 1 и «Включить Wi-Fi камеры»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do step 1 and “Turn on camera Wi-Fi” first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала шаг 1 и «Включить Wi-Fi камеры»"
+          }
+        }
+      }
+    },
+    "Сначала шаг 2: «Войти в камеру»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do step 2 first: “Sign in to camera”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала шаг 2: «Войти в камеру»"
           }
         }
       }
@@ -4261,6 +6485,22 @@
         }
       }
     },
+    "Спрашиваю состояние камеры…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking the camera for its state…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спрашиваю состояние камеры…"
+          }
+        }
+      }
+    },
     "Сравнить с прошлым снимком": {
       "localizations": {
         "en": {
@@ -4289,6 +6529,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Статус"
+          }
+        }
+      }
+    },
+    "Телефон зарегистрирован, данные сети получены": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone registered, network details received"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Телефон зарегистрирован, данные сети получены"
           }
         }
       }
@@ -4373,6 +6629,22 @@
         }
       }
     },
+    "Удалить LUT %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete LUT %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить LUT %@"
+          }
+        }
+      }
+    },
     "Удалить пресет": {
       "localizations": {
         "en": {
@@ -4417,6 +6689,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Файл"
+          }
+        }
+      }
+    },
+    "Файл обрезан или испорчен: строк с цветом %lld, а должно быть %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is truncated or damaged: %1$lld colour lines instead of %2$lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл обрезан или испорчен: строк с цветом %lld, а должно быть %lld."
+          }
+        }
+      }
+    },
+    "Файл слишком большой для LUT (больше 32 МБ).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is too large for a LUT (over 32 MB)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл слишком большой для LUT (больше 32 МБ)."
           }
         }
       }
@@ -4825,6 +7129,22 @@
         }
       }
     },
+    "Экран на максимум": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen at maximum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экран на максимум"
+          }
+        }
+      }
+    },
     "Экспокоррекция": {
       "localizations": {
         "en": {
@@ -4837,6 +7157,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Экспокоррекция"
+          }
+        }
+      }
+    },
+    "Это 1D LUT. Монитор понимает только 3D LUT в формате .cube.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a 1D LUT. The monitor only supports 3D LUTs in .cube format."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это 1D LUT. Монитор понимает только 3D LUT в формате .cube."
+          }
+        }
+      }
+    },
+    "Я подключился, войти": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm connected, sign in"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я подключился, войти"
+          }
+        }
+      }
+    },
+    "Яркость": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яркость"
+          }
+        }
+      }
+    },
+    "Яркость для улицы": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoor brightness"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яркость для улицы"
           }
         }
       }
@@ -5145,6 +7529,22 @@
         }
       }
     },
+    "привязка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pairing"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "привязка"
+          }
+        }
+      }
+    },
     "провал в чёрное": {
       "localizations": {
         "en": {
@@ -5205,6 +7605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "тени"
+          }
+        }
+      }
+    },
+    "уже привязана": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "already paired"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "уже привязана"
           }
         }
       }

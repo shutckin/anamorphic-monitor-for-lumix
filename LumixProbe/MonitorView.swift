@@ -18,7 +18,10 @@ struct MonitorView: View {
     @State private var panel: MonitorPanel?
     @State private var showsCircle = false
     @State var activeSheet: MonitorSheet?
-    @State private var sourceSize: CGSize = .zero
+    // Размеры кадра по кабелю и по Wi-Fi. Wi-Fi даёт .zero, пока его картинки нет, и кабель его останавливает,
+    // поэтому ненулевой размер Wi-Fi значит, что на экране кадры Wi-Fi.
+    @State private var cableSourceSize: CGSize = .zero
+    @State private var wirelessSourceSize: CGSize = .zero
     // Центр лупы во время перетаскивания. В хранилище пишется только в конце жеста,
     // чтобы не сохранять настройки 60 раз в секунду.
     @State var panCenter: CGPoint?
@@ -36,12 +39,17 @@ struct MonitorView: View {
         return tools
     }
 
+    private var sourceSize: CGSize {
+        wirelessSourceSize == .zero ? cableSourceSize : wirelessSourceSize
+    }
+
     var body: some View {
         GeometryReader { geometry in
             let isLandscape = geometry.size.width > geometry.size.height
             ZStack {
                 MonitorImageLayer(
                     live: services.live,
+                    wireless: services.wifiStream,
                     transform: store.displayTransform,
                     tools: renderTools,
                     sourceSize: sourceSize,
@@ -52,7 +60,8 @@ struct MonitorView: View {
                     onPanEnded: endPan,
                     onSwipe: toggleClean
                 )
-                MonitorNoSignalView(ptp: services.ptp, live: services.live)
+                MonitorNoSignalView(ptp: services.ptp, live: services.live, wifi: services.wifiStream,
+                                    onWireless: { activeSheet = .wireless })
                 MonitorScopesLayer(
                     analyzer: services.analyzer,
                     tools: toolStore.settings,
@@ -87,9 +96,16 @@ struct MonitorView: View {
             handleReadyChange(ready)
         }
         .onReceive(services.live.$sourceSize.removeDuplicates()) { size in
-            sourceSize = size
-            store.updateSourceSize(size)
+            cableSourceSize = size
+            store.updateSourceSize(sourceSize)
         }
+        .onReceive(services.wifiStream.$sourceSize.removeDuplicates()) { size in
+            wirelessSourceSize = size
+            store.updateSourceSize(sourceSize)
+        }
+        .modifier(ScreenBrightnessBoost(screenMax: toolStore.settings.wantsScreenMax,
+                                        hdr: toolStore.settings.wantsHDRBoost,
+                                        log: services.log))
         .onChange(of: toolStore.settings.histogramEnabled) { syncAnalyzer() }
         .onChange(of: toolStore.settings.waveformEnabled) { syncAnalyzer() }
         // После закрытия любого окна (в том числе диагностики) снова проверяем автозапуск картинки.
@@ -105,13 +121,15 @@ struct MonitorView: View {
         MonitorTopBar(
             ptp: services.ptp,
             live: services.live,
+            wifi: services.wifiStream,
             settings: services.settings,
             openSetting: openSetting,
             onSelect: { selectCamera($0, edge: .top) },
             recording: services.recording,
             isRecordingOpen: panel == .recording,
             onRecording: { setPanel(panel == .recording ? nil : .recording) },
-            onDiagnostics: { activeSheet = .diagnostics }
+            onDiagnostics: { activeSheet = .diagnostics },
+            onWireless: { activeSheet = .wireless }
         )
     }
 

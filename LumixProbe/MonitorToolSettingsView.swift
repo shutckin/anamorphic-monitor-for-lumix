@@ -32,6 +32,7 @@ struct MonitorToolSettingsView: View {
     @ViewBuilder
     private var content: some View {
         switch tool {
+        case .lut: MonitorLUTSettings(settings: $settings)
         case .peaking: peakingSettings
         case .zebra: zebraSettings
         case .falseColor: falseColorSettings
@@ -43,6 +44,7 @@ struct MonitorToolSettingsView: View {
             note(String(localized: "Яркость по горизонтали кадра: снизу тени, сверху света. Видна в правом верхнем углу."))
         case .guides: guidesSettings
         case .magnifier: magnifierSettings
+        case .brightness: MonitorBrightnessSettings(settings: $settings)
         case .desqueeze:
             // Desqueeze открывает своё окно (MonitorDesqueezeSheet), сюда не попадает.
             EmptyView()

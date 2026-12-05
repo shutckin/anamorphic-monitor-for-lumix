@@ -4,12 +4,14 @@
 enum MonitorSheet: Identifiable, Equatable {
     case desqueeze
     case diagnostics
+    case wireless
     case settings(MonitorTool)
 
     var id: String {
         switch self {
         case .desqueeze: return "desqueeze"
         case .diagnostics: return "diagnostics"
+        case .wireless: return "wireless"
         case .settings(let tool): return "settings-\(tool.rawValue)"
         }
     }

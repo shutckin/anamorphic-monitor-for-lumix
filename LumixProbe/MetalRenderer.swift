@@ -27,7 +27,17 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
     private let device: MTLDevice
     private let commandQueue: MTLCommandQueue
     private let pipeline: MTLRenderPipelineState
+    private let hdrPipeline: MTLRenderPipelineState
     private let sampler: MTLSamplerState
+    // LUT в приложении (только главный поток).
+    private let lut: MonitorLUTState
+    private var lutEnabled = false
+    // Подъём HDR включён (только главный поток).
+    private var hdrActive = false
+    // Множитель, с которым нарисован последний кадр, и раз в секунду проверка, не изменился ли запас экрана:
+    // без неё замерший кадр (пауза, открытое окно) остался бы со старой яркостью.
+    private var drawnGain: Float = 0
+    private var headroomTimer: Timer?
     // Загрузчик используется только с одной (последовательной) очереди декодирования.
     private let textureLoader: MTKTextureLoader
 
@@ -46,16 +56,20 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
 
     // Возвращает nil, если на устройстве нет Metal или не собрались шейдеры:
     // тогда вместо картинки показываем заглушку, а не падаем.
-    init?(pixelFormat: MTLPixelFormat = .bgra8Unorm) {
+    init?(device: MTLDevice? = MTLCreateSystemDefaultDevice()) {
         guard
-            let device = MTLCreateSystemDefaultDevice(),
+            let device,
             let commandQueue = device.makeCommandQueue(),
-            let pipeline = Self.makePipeline(device: device, pixelFormat: pixelFormat),
-            let sampler = Self.makeSampler(device: device)
+            let pipeline = Self.makePipeline(device: device, pixelFormat: Self.sdrFormat),
+            let hdrPipeline = Self.makePipeline(device: device, pixelFormat: Self.hdrFormat),
+            let sampler = Self.makeSampler(device: device),
+            let lut = MonitorLUTState(device: device)
         else { return nil }
+        self.lut = lut
         self.device = device
         self.commandQueue = commandQueue
         self.pipeline = pipeline
+        self.hdrPipeline = hdrPipeline
         self.sampler = sampler
         self.textureLoader = MTKTextureLoader(device: device)
         super.init()
@@ -68,7 +82,7 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
     @MainActor
     func makeView() -> MTKView {
         let view = MTKView(frame: .zero, device: device)
-        view.colorPixelFormat = .bgra8Unorm
+        Self.configure(view, hdr: hdrActive)
         view.framebufferOnly = true
         view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
         view.isOpaque = true
@@ -87,6 +101,18 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
         let zoom = tools.effectiveZoom
         let center = tools.effectiveCenter
         let uniforms = Self.toolUniforms(from: tools)
+        lut.request(tools.lutName) { [weak self] in self?.requestDraw() }
+        if tools.wantsHDRBoost != hdrActive {
+            hdrActive = tools.wantsHDRBoost
+            if let view { Self.configure(view, hdr: hdrActive) }
+            watchHeadroom(hdrActive)
+            requestDraw()
+        }
+        let wantsLUT = tools.lutEnabled && tools.lutName != nil
+        if wantsLUT != lutEnabled {
+            lutEnabled = wantsLUT
+            requestDraw()
+        }
         guard transform != self.transform || zoom != self.zoom
                 || center != self.center || uniforms != toolUniforms else { return }
         self.transform = transform
@@ -174,7 +200,8 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
         else { return }
         // Без текстуры проход только очищает экран в чёрный (clearColor).
         if let texture {
-            encodeQuad(encoder: encoder, texture: texture, drawableSize: view.drawableSize)
+            let hdrGain = hdrGain(for: view)
+            encodeQuad(encoder: encoder, texture: texture, drawableSize: view.drawableSize, hdrGain: hdrGain)
         }
         encoder.endEncoding()
         commandBuffer.present(drawable)
@@ -184,7 +211,8 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
     // MARK: - Отрисовка
 
     @MainActor
-    private func encodeQuad(encoder: MTLRenderCommandEncoder, texture: MTLTexture, drawableSize: CGSize) {
+    private func encodeQuad(encoder: MTLRenderCommandEncoder, texture: MTLTexture, drawableSize: CGSize,
+                            hdrGain: Float?) {
         let source = CGSize(width: texture.width, height: texture.height)
         let quad = transform.quad(source: source, drawable: drawableSize, zoom: zoom, center: center)
         guard quad.positions.count == 4, quad.texCoords.count == 4 else { return }
@@ -195,22 +223,80 @@ final class MetalRenderer: NSObject, MTKViewDelegate {
             MonitorVertex(position: quad.positions[2], texCoord: quad.texCoords[2]),
             MonitorVertex(position: quad.positions[3], texCoord: quad.texCoords[3])
         )
-        encoder.setRenderPipelineState(pipeline)
+        // Конвейер должен совпадать с форматом экрана, иначе Metal не нарисует кадр.
+        encoder.setRenderPipelineState(hdrGain == nil ? pipeline : hdrPipeline)
         withUnsafeBytes(of: &vertices) { bytes in
             guard let base = bytes.baseAddress else { return }
             encoder.setVertexBytes(base, length: bytes.count, index: 0)
         }
-        // Параметры инструментов — 48 байт на стеке, тоже без отдельного буфера.
+        // Параметры инструментов — 80 байт на стеке, тоже без отдельного буфера.
         var uniforms = toolUniforms
         uniforms.texelAndLevels.x = 1 / Float(max(texture.width, 1))
         uniforms.texelAndLevels.y = 1 / Float(max(texture.height, 1))
+        uniforms.flags.z = lutEnabled && lut.isReady ? 1 : 0
+        uniforms.flags.w = hdrGain ?? 0
+        uniforms.lutDomainMin = lut.domainMinAndSize
+        uniforms.lutDomainMax = lut.domainMax
         withUnsafeBytes(of: &uniforms) { bytes in
             guard let base = bytes.baseAddress else { return }
             encoder.setFragmentBytes(base, length: MemoryLayout<MonitorUniforms>.stride, index: 0)
         }
         encoder.setFragmentTexture(texture, index: 0)
+        encoder.setFragmentTexture(lut.texture, index: 1)
         encoder.setFragmentSamplerState(sampler, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+    }
+
+    // MARK: - Подъём HDR
+
+    // Обычный вывод: 8 бит, как раньше. HDR: 16-битный цвет с запасом выше белого.
+    private static let sdrFormat = MTLPixelFormat.bgra8Unorm
+    private static let hdrFormat = MTLPixelFormat.rgba16Float
+
+    // Переключает экран между обычным выводом и HDR. Цветовое пространство Display P3 выбрано затем,
+    // чтобы при включении менялась только яркость, а не цвета: обычный вывод тоже идёт без пересчёта в P3 экрана.
+    @MainActor
+    private static func configure(_ view: MTKView, hdr: Bool) {
+        view.colorPixelFormat = hdr ? hdrFormat : sdrFormat
+        guard let layer = view.layer as? CAMetalLayer else { return }
+        layer.wantsExtendedDynamicRangeContent = hdr
+        layer.colorspace = hdr ? CGColorSpace(name: CGColorSpace.extendedLinearDisplayP3) : nil
+    }
+
+    // Больше ×4 не поднимаем: при низкой яркости экрана запас бывает огромным, и средние тона просто слепят.
+    private static let maxHDRGain: Float = 4
+
+    // Множитель для шейдера: весь запас, который экран даёт сейчас (до maxHDRGain), чтобы белое в кадре
+    // шло на пик, а светлые места не обрезались. Запас меняется с яркостью, нагревом и энергосбережением.
+    // nil — обычный вывод.
+    @MainActor
+    private func hdrGain(for view: MTKView) -> Float? {
+        guard view.colorPixelFormat == Self.hdrFormat else { return nil }
+        let gain = currentHeadroom(of: view)
+        drawnGain = gain
+        return gain
+    }
+
+    @MainActor
+    private func currentHeadroom(of view: MTKView) -> Float {
+        let headroom = Float(max(view.window?.windowScene?.screen.currentEDRHeadroom ?? 1, 1))
+        MonitorBrightnessStatus.shared.report(headroom: Double(headroom))
+        return min(headroom, Self.maxHDRGain)
+    }
+
+    @MainActor
+    private func watchHeadroom(_ on: Bool) {
+        headroomTimer?.invalidate()
+        headroomTimer = nil
+        guard on else { return }
+        headroomTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] timer in
+            MainActor.assumeIsolated {
+                // Рендер закрыт вместе с монитором: таймер больше не нужен.
+                guard let self else { return timer.invalidate() }
+                guard let view = self.view else { return }
+                if abs(self.currentHeadroom(of: view) - self.drawnGain) >= 0.05 { self.requestDraw() }
+            }
+        }
     }
 
     // MARK: - Сборка объектов Metal

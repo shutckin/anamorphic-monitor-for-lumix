@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+<!-- Дополнение к Info.plist, который Xcode собирает сам. Здесь только то, что нельзя задать ключом INFOPLIST_KEY_*. -->
+<plist version="1.0">
+<dict>
+	<!-- Вход в камеру по HTTPS на 192.168.54.1: у камеры самоподписанный сертификат, проверяем его по отпечатку из Bluetooth. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

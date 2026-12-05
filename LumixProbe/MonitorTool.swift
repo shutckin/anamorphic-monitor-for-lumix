@@ -1,9 +1,9 @@
 import CoreGraphics
 import Foundation
 
-// Восемь инструментов нижней панели. Порядок здесь = порядок кнопок на экране.
+// Инструменты нижней панели. Порядок здесь = порядок кнопок на экране.
 enum MonitorTool: String, CaseIterable, Identifiable {
-    case desqueeze, peaking, zebra, falseColor, histogram, waveform, guides, magnifier
+    case desqueeze, lut, peaking, zebra, falseColor, histogram, waveform, guides, magnifier, brightness
 
     var id: String { rawValue }
 
@@ -11,6 +11,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .desqueeze: return "Desqueeze"
+        case .lut: return "LUT"
         case .peaking: return String(localized: "Пики")
         case .zebra: return String(localized: "Зебра")
         case .falseColor: return String(localized: "Ложный цвет")
@@ -18,6 +19,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
         case .waveform: return String(localized: "Волна")
         case .guides: return String(localized: "Рамки")
         case .magnifier: return String(localized: "Лупа")
+        case .brightness: return String(localized: "Яркость")
         }
     }
 
@@ -25,6 +27,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     var fullTitle: String {
         switch self {
         case .desqueeze: return String(localized: "Desqueeze и пресеты")
+        case .lut: return String(localized: "LUT в приложении")
         case .peaking: return String(localized: "Пики фокуса")
         case .zebra: return String(localized: "Зебра")
         case .falseColor: return String(localized: "Ложный цвет")
@@ -32,6 +35,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
         case .waveform: return String(localized: "Волновой монитор")
         case .guides: return String(localized: "Рамки и сетка")
         case .magnifier: return String(localized: "Лупа")
+        case .brightness: return String(localized: "Яркость для улицы")
         }
     }
 
@@ -39,6 +43,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     var systemImage: String {
         switch self {
         case .desqueeze: return "arrow.left.and.right.square"
+        case .lut: return "camera.filters"
         case .peaking: return "scope"
         case .zebra: return "circle.lefthalf.striped.horizontal"
         case .falseColor: return "paintpalette"
@@ -46,6 +51,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
         case .waveform: return "waveform"
         case .guides: return "rectangle.split.3x3"
         case .magnifier: return "plus.magnifyingglass"
+        case .brightness: return "sun.max"
         }
     }
 
@@ -55,11 +61,11 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     }
 
     // Быстрые переключатели на нижнем краю, в порядке на экране.
-    static let quickToggles: [MonitorTool] = [.peaking, .zebra, .falseColor, .magnifier, .guides]
+    static let quickToggles: [MonitorTool] = [.lut, .brightness, .peaking, .zebra, .falseColor, .magnifier, .guides]
 
     // Что остаётся на узком экране: первые в этом списке уходят последними.
     // Лупа уходит первой: её и так включает двойное касание по картинке.
-    private static let quickPriority: [MonitorTool] = [.peaking, .zebra, .guides, .falseColor, .magnifier]
+    private static let quickPriority: [MonitorTool] = [.peaking, .lut, .brightness, .zebra, .guides, .falseColor, .magnifier]
 
     // Первые count переключателей по важности, но в порядке на экране.
     static func quickToggles(count: Int) -> [MonitorTool] {
@@ -71,6 +77,10 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     func isActive(tools: MonitorToolSettings, transform: AnamorphicTransform) -> Bool {
         switch self {
         case .desqueeze: return transform != .identity
+        case .lut:
+            // LUT, который рендер не смог загрузить, не считается включённым.
+            guard tools.lutEnabled, let name = tools.lutName else { return false }
+            return LUTLibrary.shared.failedName != name
         case .peaking: return tools.peakingEnabled
         case .zebra: return tools.zebraEnabled
         case .falseColor: return tools.falseColorEnabled
@@ -78,6 +88,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
         case .waveform: return tools.waveformEnabled
         case .guides: return tools.showsGuides
         case .magnifier: return tools.magnifyEnabled
+        case .brightness: return tools.wantsScreenMax || tools.wantsHDRBoost
         }
     }
 
@@ -86,6 +97,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
     func toggled(_ tools: MonitorToolSettings) -> MonitorToolSettings {
         var copy = tools
         switch self {
+        case .lut: copy.lutEnabled.toggle()
         case .peaking: copy.peakingEnabled.toggle()
         case .zebra: copy.zebraEnabled.toggle()
         case .falseColor: copy.falseColorEnabled.toggle()
@@ -96,6 +108,7 @@ enum MonitorTool: String, CaseIterable, Identifiable {
             if copy.magnifyEnabled { copy.magnifyCenter = CGPoint(x: 0.5, y: 0.5) }
         case .guides:
             copy = copy.togglingGuides()
+        case .brightness: copy.brightBoostEnabled.toggle()
         case .desqueeze:
             break
         }

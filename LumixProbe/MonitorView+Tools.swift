@@ -15,6 +15,9 @@ extension MonitorView {
     func handleToolTap(_ tool: MonitorTool) {
         if tool.tapOpensSheet {
             activeSheet = .desqueeze
+        } else if tool == .lut, toolStore.settings.lutName == nil {
+            // LUT ещё не загружен: вместо пустого переключения сразу окно загрузки.
+            activeSheet = .settings(.lut)
         } else {
             resetPan()
             toolStore.settings = tool.toggled(toolStore.settings)

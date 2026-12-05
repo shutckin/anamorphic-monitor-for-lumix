@@ -11,6 +11,8 @@ struct LiveViewFormat: Identifiable, Hashable {
 
     var id: String { "\(width)x\(height)x\(frameSize)x\(fps)" }
     var label: String { String(localized: "\(width)×\(height), \(fps) к/с") }
+    // Для журнала: все четыре поля, третье как есть (его смысл не известен).
+    var logText: String { "\(width)×\(height), поле3 \(frameSize), \(fps) к/с" }
 }
 
 // Разбор кадра живого изображения (ответ на 0x9706).

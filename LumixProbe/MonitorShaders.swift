@@ -2,11 +2,14 @@ import simd
 
 // Параметры инструментов для фрагментного шейдера. Передаются каждой отрисовкой через setFragmentBytes.
 //
-// Раскладка (48 байт, три float4 подряд, без скрытых выравниваний): должна совпадать
+// Раскладка (80 байт, пять float4 подряд, без скрытых выравниваний): должна совпадать
 // с MonitorUniforms в MSL ниже. Только SIMD4<Float>, чтобы Swift и Metal выравнивали одинаково.
 //   texelAndLevels = (1/ширина текстуры, 1/высота текстуры, порог пиков, порог зебры)
 //   peakingColor   = (r, g, b, пики включены: 1 или 0)
-//   flags          = (зебра включена: 1/0, ложный цвет включён: 1/0, резерв, резерв)
+//   flags          = (зебра включена: 1/0, ложный цвет включён: 1/0, LUT включён: 1/0,
+//                     подъём HDR: 0 = выкл, иначе множитель линейного света ≥ 1)
+//   lutDomainMin   = (DOMAIN_MIN r, g, b, размер LUT N)
+//   lutDomainMax   = (DOMAIN_MAX r, g, b, резерв)
 //
 // Файл намеренно не зависит от остальных типов проекта: его целиком компилирует
 // проверочный скрипт на macOS (проверка, что текст шейдера собирается).
@@ -14,6 +17,8 @@ struct MonitorUniforms: Equatable {
     var texelAndLevels = SIMD4<Float>(0, 0, 0, 1)
     var peakingColor = SIMD4<Float>(0, 0, 0, 0)
     var flags = SIMD4<Float>(0, 0, 0, 0)
+    var lutDomainMin = SIMD4<Float>(0, 0, 0, 2)
+    var lutDomainMax = SIMD4<Float>(1, 1, 1, 0)
 }
 
 // Шейдеры монитора в виде текста: компилируются на устройстве при запуске (device.makeLibrary(source:)).
@@ -39,8 +44,27 @@ struct RasterData {
 struct MonitorUniforms {
     float4 texelAndLevels;  // xy = размер текселя, z = порог пиков, w = порог зебры
     float4 peakingColor;    // rgb = цвет пиков, a = пики включены
-    float4 flags;           // x = зебра включена, y = ложный цвет включён
+    float4 flags;           // x = зебра, y = ложный цвет, z = LUT, w = подъём HDR (0 = выкл)
+    float4 lutDomainMin;    // xyz = DOMAIN_MIN, w = размер LUT N
+    float4 lutDomainMax;    // xyz = DOMAIN_MAX
 };
+
+// sRGB-кривая → линейный свет (стандартная формула IEC 61966-2-1).
+static float3 srgbToLinear(float3 c) {
+    float3 low = c / 12.92;
+    float3 high = pow((c + 0.055) / 1.055, 2.4);
+    return select(high, low, c <= 0.04045);
+}
+
+// 3D LUT: вход приводится к 0…1 по DOMAIN, затем сдвиг на полтекселя, чтобы крайние значения
+// попадали точно в узлы таблицы (иначе края LUT «съезжают»). Между узлами — линейная интерполяция.
+static float3 applyLUT(float3 color, texture3d<float> lut, float4 domainMin, float4 domainMax) {
+    constexpr sampler lutSampler(filter::linear, address::clamp_to_edge, coord::normalized);
+    float size = max(domainMin.w, 2.0);
+    float3 t = clamp((color - domainMin.xyz) / (domainMax.xyz - domainMin.xyz), 0.0, 1.0);
+    float3 coord = t * ((size - 1.0) / size) + 0.5 / size;
+    return lut.sample(lutSampler, coord).rgb;
+}
 
 // Яркость по коэффициентам Rec.709, посчитанная по уже гамма-кодированному цвету JPEG.
 // Это яркость «как на экране» (display-referred), а не IRE сцены: цифры близки к IRE,
@@ -112,13 +136,18 @@ vertex RasterData monitorVertex(uint vertexID [[vertex_id]],
     return out;
 }
 
-// Один проход: кадр → ложный цвет → зебра → пики фокуса.
-// Зебра и пики считаются по яркости исходного кадра, а не раскрашенного.
+// Один проход: кадр → LUT → ложный цвет → зебра → пики фокуса.
+// Ложный цвет и зебра считаются по картинке после LUT (как её видит человек),
+// пики — по исходному кадру (в логе границы те же, а считать дешевле).
 fragment float4 monitorFragment(RasterData in [[stage_in]],
                                 texture2d<float> frame [[texture(0)]],
+                                texture3d<float> lut [[texture(1)]],
                                 sampler frameSampler [[sampler(0)]],
                                 constant MonitorUniforms &uniforms [[buffer(0)]]) {
     float3 base = frame.sample(frameSampler, in.texCoord).rgb;
+    if (uniforms.flags.z > 0.5) {
+        base = applyLUT(base, lut, uniforms.lutDomainMin, uniforms.lutDomainMax);
+    }
     float luma = monitorLuma(base);
     float3 color = base;
 
@@ -133,6 +162,11 @@ fragment float4 monitorFragment(RasterData in [[stage_in]],
         if (edge > uniforms.texelAndLevels.z) {
             color = uniforms.peakingColor.rgb;
         }
+    }
+    // Подъём HDR — самым последним шагом, чтобы зебра и ложный цвет считались как без него.
+    // Экран в этом режиме принимает линейный свет: снимаем sRGB-кривую и умножаем на запас яркости.
+    if (uniforms.flags.w > 0.0) {
+        color = srgbToLinear(clamp(color, 0.0, 1.0)) * uniforms.flags.w;
     }
     return float4(color, 1.0);
 }

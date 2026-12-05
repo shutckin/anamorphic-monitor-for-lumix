@@ -19,6 +19,24 @@
         }
       }
     },
+    "NSBluetoothAlwaysUsageDescription": {
+      "comment": "Privacy - Bluetooth Always Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed to find a Lumix camera nearby and connect to it without a cable."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужно, чтобы найти камеру Lumix рядом и подключиться к ней без провода."
+          }
+        }
+      }
+    },
     "NSCameraUsageDescription": {
       "comment": "Privacy - Camera Usage Description",
       "extractionState": "extracted_with_value",
@@ -33,6 +51,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нужно, чтобы показать изображение с подключённой по USB камеры Lumix."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Privacy - Local Network Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed to connect to a Lumix camera over its own Wi-Fi network."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужно, чтобы подключиться к камере Lumix через её сеть Wi-Fi."
           }
         }
       }

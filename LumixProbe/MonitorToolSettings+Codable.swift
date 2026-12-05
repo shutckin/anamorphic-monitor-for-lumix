@@ -12,6 +12,8 @@ extension MonitorToolSettings: Codable {
         case peakingEnabled, peakingColor, peakingSensitivity
         case zebraEnabled, zebraLevel
         case falseColorEnabled
+        case lutEnabled, lutName
+        case brightBoostEnabled, brightScreenMax, brightHDR
         case histogramEnabled, waveformEnabled
         case frameGuides, gridEnabled, safeAreaEnabled, guidesVisible
         case magnifyEnabled, magnifyLevel, magnifyCenter
@@ -31,6 +33,11 @@ extension MonitorToolSettings: Codable {
         zebraEnabled = Self.read(c, .zebraEnabled, zebraEnabled)
         zebraLevel = Self.read(c, .zebraLevel, zebraLevel)
         falseColorEnabled = Self.read(c, .falseColorEnabled, falseColorEnabled)
+        lutEnabled = Self.read(c, .lutEnabled, lutEnabled)
+        lutName = Self.read(c, .lutName, lutName)
+        brightBoostEnabled = Self.read(c, .brightBoostEnabled, brightBoostEnabled)
+        brightScreenMax = Self.read(c, .brightScreenMax, brightScreenMax)
+        brightHDR = Self.read(c, .brightHDR, brightHDR)
         histogramEnabled = Self.read(c, .histogramEnabled, histogramEnabled)
         waveformEnabled = Self.read(c, .waveformEnabled, waveformEnabled)
         gridEnabled = Self.read(c, .gridEnabled, gridEnabled)
@@ -50,6 +57,11 @@ extension MonitorToolSettings: Codable {
         try c.encode(zebraEnabled, forKey: .zebraEnabled)
         try c.encode(zebraLevel, forKey: .zebraLevel)
         try c.encode(falseColorEnabled, forKey: .falseColorEnabled)
+        try c.encode(lutEnabled, forKey: .lutEnabled)
+        try c.encodeIfPresent(lutName, forKey: .lutName)
+        try c.encode(brightBoostEnabled, forKey: .brightBoostEnabled)
+        try c.encode(brightScreenMax, forKey: .brightScreenMax)
+        try c.encode(brightHDR, forKey: .brightHDR)
         try c.encode(histogramEnabled, forKey: .histogramEnabled)
         try c.encode(waveformEnabled, forKey: .waveformEnabled)
         // Порядок как в списке рамок, чтобы сохранённые данные не менялись от запуска к запуску.

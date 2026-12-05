@@ -12,6 +12,7 @@ import SwiftUI
 //   • быстрое смахивание в любую сторону при выключенной лупе — чистая картинка и обратно.
 struct MonitorImageLayer: View {
     let live: PTPLiveView
+    let wireless: LumixLiveStream
     let transform: AnamorphicTransform
     let tools: MonitorToolSettings
     let sourceSize: CGSize
@@ -42,7 +43,7 @@ struct MonitorImageLayer: View {
             )
             ZStack {
                 Color.black
-                MetalMonitorView(live: live, transform: transform, tools: tools)
+                MetalMonitorView(live: live, transform: transform, tools: tools, wireless: wireless)
                 FrameGuidesOverlay(settings: tools, imageRect: rect)
                     .frame(width: container.width, height: container.height)
                     .allowsHitTesting(false)

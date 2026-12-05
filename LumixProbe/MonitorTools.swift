@@ -79,6 +79,15 @@ struct MonitorToolSettings: Equatable {
     // Ложный цвет: яркость раскрашивается шкалой экспозиции.
     var falseColorEnabled = false
 
+    // LUT в приложении: камера отдаёт чистый лог, LUT накладывается здесь (имя файла из LUTLibrary).
+    var lutEnabled = false
+    var lutName: String?
+
+    // Яркость для улицы: экран на максимум и подъём картинки в запас яркости HDR (как у HDR-видео).
+    var brightBoostEnabled = false
+    var brightScreenMax = true
+    var brightHDR = true
+
     // Скопы.
     var histogramEnabled = false
     var waveformEnabled = false
@@ -133,14 +142,35 @@ final class MonitorToolStore: ObservableObject {
         self.defaults = defaults
         if let data = defaults.data(forKey: Self.key),
            let saved = try? JSONDecoder().decode(MonitorToolSettings.self, from: data) {
-            settings = saved
+            settings = Self.droppingMissingLUT(saved)
         } else {
             settings = MonitorToolSettings()
         }
+        // Встроенный LUT впервые попал в список: выбираем его, включается кнопкой «LUT».
+        if settings.lutName == nil, let seeded = LUTLibrary.shared.seededNames.first {
+            settings.lutName = seeded
+            save()  // didSet в init не срабатывает, сохраняем сами
+        }
+    }
+
+    // Файл выбранного LUT пропал (например, после восстановления телефона): не показываем LUT включённым.
+    private static func droppingMissingLUT(_ saved: MonitorToolSettings) -> MonitorToolSettings {
+        guard let name = saved.lutName, !LUTLibrary.shared.contains(name) else { return saved }
+        var copy = saved
+        copy.lutName = nil
+        copy.lutEnabled = false
+        return copy
     }
 
     private func save() {
         guard let data = try? JSONEncoder().encode(settings) else { return }
         defaults.set(data, forKey: Self.key)
     }
+}
+
+extension MonitorToolSettings {
+    // Держать ли ползунок яркости экрана на максимуме, пока открыт монитор.
+    var wantsScreenMax: Bool { brightBoostEnabled && brightScreenMax }
+    // Поднимать ли картинку в запас яркости HDR.
+    var wantsHDRBoost: Bool { brightBoostEnabled && brightHDR }
 }

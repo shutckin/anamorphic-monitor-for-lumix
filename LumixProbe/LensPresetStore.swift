@@ -64,22 +64,45 @@ final class LensPresetStore: ObservableObject {
     var displayTransform: AnamorphicTransform {
         var result = transform
         let range = AnamorphicTransform.scaleRange
-        result.scaleY = min(max(transform.scaleY * cameraDesqueeze, range.lowerBound), range.upperBound)
+        result.scaleY = min(max(transform.scaleY * activeCameraDesqueeze, range.lowerBound), range.upperBound)
         return result
+    }
+
+    // Desqueeze камеры, который действует на ТЕКУЩИЙ кадр. При увеличении участка кадра на камере
+    // (Артем, 05.12.2026) камера отдаёт кадр без своего сжатия: пропорции снова 3:2, 16:9 или 4:3.
+    // Тогда высоту возвращать не нужно, иначе растяжение объектива «съедается» и картинка выглядит без desqueeze.
+    // Кадр, который пропорциями не объясняется, оставляем с настройкой пользователя.
+    var activeCameraDesqueeze: Double {
+        guard cameraDesqueeze > DesqueezeCameraFactor.off,
+              !DesqueezeCameraFactor.frame(frameSize, fits: cameraDesqueeze),
+              DesqueezeCameraFactor.detect(frameSize: frameSize) == DesqueezeCameraFactor.off
+        else { return cameraDesqueeze }
+        return DesqueezeCameraFactor.off
     }
 
     // Монитор сообщает размер приходящего кадра; по нему хранилище подсказывает, включён ли desqueeze в камере.
     func updateSourceSize(_ size: CGSize) {
         guard size != frameSize, size.width >= 0, size.height >= 0 else { return }
+        let old = frameSize
         frameSize = size
+        guard old != .zero, size != .zero else { return }
+        log?.add("Монитор: кадр сменил размер \(Self.sizeText(old)) → \(Self.sizeText(size)), "
+                 + "поправка на desqueeze камеры ×\(String(format: "%.2f", activeCameraDesqueeze)).")
+    }
+
+    private static func sizeText(_ size: CGSize) -> String {
+        "\(Int(size.width))×\(Int(size.height))"
     }
 
     // Подсказка: какой desqueeze камеры виден по размеру кадра, если он не совпадает с настройкой.
     // Сама ничего не меняет, применяет её только пользователь кнопкой.
+    // Кадр без сжатия при включённом desqueeze камеры не подсказываем: так камера отдаёт увеличенный участок,
+    // и монитор сам это учитывает (activeCameraDesqueeze).
     var suggestedCameraDesqueeze: Double? {
         guard !DesqueezeCameraFactor.frame(frameSize, fits: cameraDesqueeze),
               let detected = DesqueezeCameraFactor.detect(frameSize: frameSize),
-              abs(detected - cameraDesqueeze) > 0.001 else { return nil }
+              abs(detected - cameraDesqueeze) > 0.001,
+              detected > DesqueezeCameraFactor.off else { return nil }
         return detected
     }
 

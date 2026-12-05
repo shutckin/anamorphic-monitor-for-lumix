@@ -51,6 +51,7 @@ struct MonitorConnectionLabel: View {
     let state: MonitorConnectionState
     let cameraName: String
     let showsName: Bool
+    var isWireless = false
 
     private var color: Color {
         switch state {
@@ -70,7 +71,7 @@ struct MonitorConnectionLabel: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: "cable.connector")
+            Image(systemName: isWireless ? "wifi" : "cable.connector")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(color)
             if showsName {

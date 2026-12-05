@@ -11,3 +11,6 @@ Config/Signing.local.xcconfig
 # Рабочие заметки автора
 HANDOFF.md
 ТЕСТ.md
+
+# Свои LUT автора, встраиваются в сборку (платный продукт, в публичный репозиторий не идут)
+LumixProbe/BundledLUTs/

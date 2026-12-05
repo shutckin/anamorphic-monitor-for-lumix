@@ -9,10 +9,14 @@ struct DiagnosticsView: View {
     @ObservedObject private var live: PTPLiveView
     @ObservedObject private var scanner: PanasonicPropertyScanner
     @ObservedObject private var watcher: PanasonicSettingsWatcher
+    private let ble: LumixBLEClient
+    private let http: LumixHTTPClient
+    private let wifiStream: LumixLiveStream
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
     @State private var scanCopied = false
     @StateObject private var formatDump = RecordFormatDump()
+    @StateObject private var sizeProbe: PTPLiveViewSizeProbe
     // Выбор сохраняется между запусками, чтобы ничего не терялось при перезапуске приложения.
     @AppStorage("diagnostics.formatChoices") private var formatChoices = ""
     private let commandQueue: PTPCommandQueue
@@ -24,7 +28,11 @@ struct DiagnosticsView: View {
         live = services.live
         scanner = services.scanner
         watcher = services.watcher
+        ble = services.ble
+        http = services.http
+        wifiStream = services.wifiStream
         commandQueue = services.commandQueue
+        _sizeProbe = StateObject(wrappedValue: PTPLiveViewSizeProbe(live: services.live, log: services.log))
     }
 
     var body: some View {
@@ -37,8 +45,12 @@ struct DiagnosticsView: View {
                     .padding(.bottom, 8)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
+                        BluetoothCard(client: ble)
+                        WiFiLoginCard(ble: ble, http: http)
+                        WiFiStreamCard(ble: ble, http: http, stream: wifiStream)
                         SettingsWatchCard(watcher: watcher, cameraReady: ptp.isReady, scannerBusy: scanner.isScanning)
                         liveCard
+                        sizeProbeCard
                         ptpCard
                         formatCard
                         scanCard
@@ -66,9 +78,12 @@ struct DiagnosticsView: View {
         .onAppear {
             uvc.start()
             live.publishesPreviewImage = true
+            wifiStream.publishesPreviewImage = true
         }
         .onDisappear {
+            sizeProbe.cancel()
             live.publishesPreviewImage = false
+            wifiStream.publishesPreviewImage = false
         }
     }
 
@@ -238,6 +253,29 @@ struct DiagnosticsView: View {
         }
     }
 
+    // MARK: - Проба размеров по кабелю
+
+    private var sizeProbeCard: some View {
+        Card(title: "Проба размеров по кабелю", hint: "Просит у камеры картинку крупнее и чётче. Отказ камеры безвреден, в конце обычный размер возвращается") {
+            Text("Подключите камеру кабелем, дождитесь картинки и нажмите кнопку. Проба идёт около 35 секунд, картинка будет перезапускаться. Не закрывайте это окно до надписи «Готово», потом скопируйте отчёт кнопкой вверху.")
+                .font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+            Row(label: "Состояние", value: sizeProbe.status)
+            Button(sizeProbe.isRunning ? String(localized: "Остановить пробу") : String(localized: "Проверить размеры крупнее")) {
+                if sizeProbe.isRunning { sizeProbe.cancel() } else { sizeProbe.run() }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!sizeProbe.isRunning && !live.isRunning)
+            ForEach(Array(sizeProbe.results.enumerated()), id: \.offset) { _, line in
+                Text(verbatim: line)
+                    .font(.footnote)
+                    .monospacedDigit()
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
     // MARK: - Журнал
 
     private var logCard: some View {
@@ -269,7 +307,8 @@ private extension DiagnosticsView {
     }
 }
 
-private struct Card<Content: View>: View {
+// Общие для карточек диагностики (используются и в BluetoothCard.swift).
+struct Card<Content: View>: View {
     let title: LocalizedStringKey
     let hint: LocalizedStringKey
     @ViewBuilder let content: Content
@@ -286,7 +325,7 @@ private struct Card<Content: View>: View {
     }
 }
 
-private struct Row: View {
+struct Row: View {
     let label: LocalizedStringKey
     let value: String
 
