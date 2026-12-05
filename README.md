@@ -30,7 +30,7 @@ An iPhone field monitor for the Panasonic Lumix S1R II, connected with a single 
 - **Live view over Wi‑Fi**, no cable: one button finds the camera over Bluetooth, turns on its network and starts the picture. The camera sends at most 960×720 over Wi‑Fi (the same as Panasonic's own LUMIX Flow). Camera settings and recording need the cable.
 - **LUTs in the app:** load your own 3D LUTs (`.cube`, up to 65³) from Files or AirDrop and switch between them. The camera sends clean V‑Log and the phone applies the LUT, which keeps mid‑tones and gradients closer to the camera screen than a LUT baked into the compressed live view. Turn off the camera's LUT View Assist for the monitor output, or the LUT is applied twice. To build your own LUTs into the app, put `.cube` files in `LumixProbe/BundledLUTs/` (ignored by git): they appear in the list on first launch.
 - **Outdoor brightness:** keeps the screen at full brightness while the monitor is open and lifts the picture into the iPhone's HDR (EDR) headroom, like HDR video, so it stays readable in sunlight. Exposure tools are measured before the lift. Keep iPhone Auto‑Brightness on outdoors: only then does the screen reach its peak.
-- **Desqueeze** with independent width and height scale, 90° rotation and flips, lens presets, and a correction for the camera's own in‑camera desqueeze.
+- **Desqueeze** with independent width and height scale, 90° rotation and flips, lens presets, and a correction for the camera's own in‑camera desqueeze. Proportions stay right when you magnify the frame on the camera (the camera sends the magnified area unsqueezed, and the app notices it by the frame shape).
 - **Monitoring tools:** focus peaking, zebra, false color, histogram, waveform, magnifier (2x / 4x), frame guides (several at once, e.g. 16:9 + 9:16 with the shared area highlighted), thirds grid, safe area.
 - **Camera values on the frame edges**, cinema‑camera style: ISO, shutter, white balance / Kelvin, iris, battery, record state. Values can be changed from the phone with arrows and popular presets.
 - **Record start/stop** and **file type switch** (MP4 Lite / MOV).
@@ -98,7 +98,7 @@ MIT, see [LICENSE](LICENSE). Use at your own risk.
 - живая картинка по Wi‑Fi без кабеля: одна кнопка находит камеру по Bluetooth и запускает картинку, до 960×720 (это предел камеры, как и у LUMIX Flow); настройки камеры и запись только по кабелю;
 - LUT в приложении: свои 3D LUT `.cube` из «Файлов» или AirDrop, переключение между ними; камера отдаёт чистый V‑Log, LUT накладывает телефон (в камере выключите вывод LUT на монитор). Свои LUT можно встроить в сборку: положите `.cube` в `LumixProbe/BundledLUTs/` (папка не идёт в git);
 - яркость для улицы: экран на максимум и подъём картинки в запас яркости HDR, как у HDR-видео, чтобы было видно на солнце (держите включённой автояркость iPhone);
-- desqueeze: ширина и высота отдельно, поворот, отражения, пресеты, поправка на desqueeze в самой камере;
+- desqueeze: ширина и высота отдельно, поворот, отражения, пресеты, поправка на desqueeze в самой камере; пропорции остаются правильными и при увеличении кадра на камере (камера отдаёт увеличенный участок без своего сжатия, приложение это видит по форме кадра);
 - пики фокуса, зебра, ложный цвет, гистограмма, волновой монитор, лупа, рамки (несколько сразу, например 16:9 + 9:16);
 - значения камеры по краям кадра: ISO, выдержка, баланс белого, диафрагма, батарея, запись; менять можно с телефона;
 - старт и стоп записи, переключение MP4 Lite / MOV, фиксация поворота экрана, чистая картинка смахиванием;
